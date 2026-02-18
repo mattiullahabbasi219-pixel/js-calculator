@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Result</title>
+</head>
+<body>
+
+    <h2>Student Result System</h2>
+
+    Maths: <input type="number" id="maths"><br><br>
+    Computer: <input type="number" id="computer"><br><br>
+    English: <input type="number" id="english"><br><br>
+    Urdu: <input type="number" id="urdu"><br><br>
+
+    <button onclick="checkResult()">Check Result</button>
+
+    <h3 id="output"></h3>
+
+    <script>
+        function checkResult() {
+
+            let maths = document.getElementById("maths").value;
+            let computer = document.getElementById("computer").value;
+            let english = document.getElementById("english").value;
+            let urdu = document.getElementById("urdu").value;
+
+            if (maths === "" || computer === "" || english === "" || urdu === "") {
+                alert("Please enter marks in all subjects");
+                return;
+            }
+
+            maths = Number(maths);
+            computer = Number(computer);
+            english = Number(english);
+            urdu = Number(urdu);
+
+            if (maths < 0 || maths > 100 || computer < 0 || computer > 100 ||
+                english < 0 || english > 100 || urdu < 0 || urdu > 100) {
+                alert("Marks must be between 0 and 100");
+                return;
+            }
+
+            let total = maths + computer + english + urdu;
+            let grade, result;
+
+            if (maths < 40 || computer < 40 || english < 40 || urdu < 40) {
+                grade = "Fail";
+                result = "Fail";
+            }
+            else if (total >= 320) {
+                grade = "A";
+                result = "Pass";
+            }
+            else if (total >= 240) {
+                grade = "B";
+                result = "Pass";
+            }
+            else if (total >= 160) {
+                grade = "C";
+                result = "Pass";
+            }
+            else {
+                grade = "Fail";
+                result = "Fail";
+            }
+
+            let output = document.getElementById("output");
+
+            output.innerHTML =
+                "Total Marks: " + total + "<br>" +
+                "Grade: " + grade + "<br>" +
+                "Result: " + result;
+
+            if (result === "Pass") {
+                output.style.color = "green";
+            } else {
+                output.style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+</html>
